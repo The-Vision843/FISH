@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fish Invasion</title>
+  <style>
+    .fish {
+      position: absolute;
+      font-size: 30px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>You're being swarmed... by 🐟</h1>
+  <button onclick="releaseFish()">Release Fish</button>
+
+  <script>
+    function releaseFish() {
+      setInterval(() => {
+        const fish = document.createElement('div');
+        fish.className = 'fish';
+        fish.textContent = '🐟';
+        fish.style.top = `${Math.random() * window.innerHeight}px`;
+        fish.style.left = '-50px';
+        document.body.appendChild(fish);
+
+        let pos = -50;
+        const swim = setInterval(() => {
+          pos += 2;
+          fish.style.left = pos + 'px';
+          if (pos > window.innerWidth + 50) {
+            clearInterval(swim);
+            fish.remove();
+          }
+        }, 30);
+      }, 300);
+    }
+  </script>
+</body>
+</html>
